@@ -1,0 +1,23 @@
+name: Keep Render Services Awake (Daytime IST)
+
+# Pings /api/health every 12 minutes during 9:00 AM – 9:00 PM IST (03:30–15:30 UTC).
+# Because /api/health checks the AI service too, this single ping keeps BOTH
+# krishivision-backend-8q5c and krishivision-ai-service awake during daytime hours
+# while staying safely within Render Free's ~750 instance hours/month budget
+# (12 hrs/day x 2 services x 30 days = ~720 hrs/month).
+
+on:
+  schedule:
+    - cron: '*/12 4-15 * * *'
+  workflow_dispatch: # Allows manual one-click wake-up anytime from GitHub Actions tab
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Spring Boot Backend (also wakes AI Service)
+        run: |
+          echo "Pinging https://krishivision-backend-8q5c.onrender.com/api/health ..."
+          curl -fsS --max-time 90 "https://krishivision-backend-8q5c.onrender.com/api/health" || echo "Wake request sent; retrying once..."
+          sleep 5
+          curl -fsS --max-time 90 "https://krishivision-backend-8q5c.onrender.com/api/health"

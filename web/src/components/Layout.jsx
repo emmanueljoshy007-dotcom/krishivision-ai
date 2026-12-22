@@ -21,6 +21,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useLang } from '../context/LanguageContext';
+import BackendWakeBanner from './BackendWakeBanner';
 
 export default function Layout() {
   const { user, logout } = useAuth();
@@ -195,6 +196,7 @@ export default function Layout() {
       {/* Main Content */}
       <main className="lg:pl-64">
         <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:py-8">
+          <BackendWakeBanner />
           <Outlet />
           <footer className="mt-12 border-t border-emerald-100 pt-5 text-center text-xs text-slate-500">
             {isMl
