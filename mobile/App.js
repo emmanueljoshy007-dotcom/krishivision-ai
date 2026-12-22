@@ -12,6 +12,8 @@ import HistoryScreen from './src/screens/HistoryScreen';
 import SymptomCheckerScreen from './src/screens/SymptomCheckerScreen';
 import DiseaseGuideScreen from './src/screens/DiseaseGuideScreen';
 import AssistantScreen from './src/screens/AssistantScreen';
+import CropAdvisorScreen from './src/screens/CropAdvisorScreen';
+import LifecycleScreen from './src/screens/LifecycleScreen';
 import { colors } from './src/theme/colors';
 
 const Stack = createNativeStackNavigator();
@@ -37,6 +39,8 @@ export default function App() {
             <Stack.Screen name="SymptomChecker" component={SymptomCheckerScreen} options={{ title: 'Symptom Checker' }} />
             <Stack.Screen name="DiseaseGuide" component={DiseaseGuideScreen} options={{ title: 'Disease Guide' }} />
             <Stack.Screen name="Assistant" component={AssistantScreen} options={{ title: 'AI Assistant' }} />
+            <Stack.Screen name="CropAdvisor" component={CropAdvisorScreen} options={{ title: 'Soil & Crop Advisor' }} />
+            <Stack.Screen name="Lifecycle" component={LifecycleScreen} options={{ title: 'Lifecycle Planner' }} />
           </Stack.Navigator>
         </NavigationContainer>
       </AuthProvider>

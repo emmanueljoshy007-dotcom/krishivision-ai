@@ -17,6 +17,7 @@
       }
     },
     "android": {
+      "package": "com.krishivision.ai",
       "permissions": [
         "android.permission.CAMERA",
         "android.permission.READ_MEDIA_IMAGES"

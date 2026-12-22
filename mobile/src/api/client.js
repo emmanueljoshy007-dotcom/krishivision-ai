@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 export const DEFAULT_API_BASE_URL =
-  process.env.EXPO_PUBLIC_API_BASE_URL || 'http://10.0.2.2:8080';
+  process.env.EXPO_PUBLIC_API_BASE_URL || 'https://krishivision-backend-8q5c.onrender.com';
 
 let currentToken = null;
 
@@ -72,3 +72,21 @@ export const fetchScanHistory = () => apiClient.get('/api/scans/history').then((
 
 export const askAssistant = (question, language = 'en') =>
   apiClient.post('/api/assistant/chat', { question, language }).then((r) => r.data);
+
+export const evaluateCropSuitability = (payload) =>
+  apiClient.post('/api/advisor/crop-suitability', payload).then((r) => r.data);
+
+export const fetchLifecycleTemplates = () =>
+  apiClient.get('/api/lifecycle/templates').then((r) => r.data);
+
+export const previewLifecyclePlan = (templateKey, plantingDate) =>
+  apiClient.post('/api/lifecycle/preview', { templateKey, plantingDate }).then((r) => r.data);
+
+export const createLifecyclePlan = (payload) =>
+  apiClient.post('/api/lifecycle/plans', payload).then((r) => r.data);
+
+export const fetchMyLifecyclePlans = () =>
+  apiClient.get('/api/lifecycle/plans').then((r) => r.data);
+
+export const toggleLifecycleTask = (taskId) =>
+  apiClient.patch(`/api/lifecycle/tasks/${taskId}/toggle`).then((r) => r.data);

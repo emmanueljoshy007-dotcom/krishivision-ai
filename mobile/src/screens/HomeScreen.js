@@ -88,6 +88,16 @@ export default function HomeScreen({ navigation }) {
             onPress={() => navigation.navigate('Assistant')}
           />
           <ActionCard
+            title={isMl ? 'മണ്ണ് & വിള ഉപദേശകൻ' : 'Crop Advisor'}
+            sub={isMl ? 'pH, താപനില, മഴ' : 'Best crop for your land'}
+            onPress={() => navigation.navigate('CropAdvisor')}
+          />
+          <ActionCard
+            title={isMl ? 'വിള ജീവിതചക്രം' : 'Lifecycle Planner'}
+            sub={isMl ? '3-വർഷ കൈതച്ചക്ക' : '3-year care roadmap'}
+            onPress={() => navigation.navigate('Lifecycle')}
+          />
+          <ActionCard
             title={isMl ? 'സ്കാൻ ചരിത്രം' : 'Scan History'}
             sub={isMl ? 'മുൻപ് ചെയ്ത സ്കാനുകൾ' : 'View uploaded scans'}
             onPress={() => navigation.navigate('History')}
