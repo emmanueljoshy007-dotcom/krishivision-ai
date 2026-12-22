@@ -1,0 +1,54 @@
+# Render Blueprint for KrishiVision AI
+# Push this repo to GitHub, then visit https://dashboard.render.com/blueprints
+# and select this repository to deploy all 3 services automatically.
+
+services:
+  # 1. Python FastAPI AI Prediction Service (internal/web)
+  - type: web
+    name: krishivision-ai-service
+    runtime: docker
+    rootDir: ai-service
+    plan: free
+    healthCheckPath: /ai/health
+    envVars:
+      - key: AI_SERVICE_API_KEY
+        generateValue: true
+
+  # 2. Java Spring Boot REST API
+  - type: web
+    name: krishivision-backend
+    runtime: docker
+    rootDir: backend
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: dev
+      - key: JWT_SECRET
+        generateValue: true
+      # Update with the full HTTPS URL of krishivision-ai-service after first deploy
+      - key: AI_SERVICE_BASE_URL
+        value: https://krishivision-ai-service.onrender.com
+      - key: AI_SERVICE_API_KEY
+        fromService:
+          type: web
+          name: krishivision-ai-service
+          envVarKey: AI_SERVICE_API_KEY
+      # Update after your frontend URL is created (comma-separated)
+      - key: CORS_ALLOWED_ORIGINS
+        value: https://krishivision-web.onrender.com
+
+  # 3. React Web Frontend (Static Site)
+  - type: web
+    name: krishivision-web
+    runtime: static
+    rootDir: web
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_API_BASE_URL
+        value: https://krishivision-backend.onrender.com

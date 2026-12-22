@@ -1,0 +1,15 @@
+spring:
+  datasource:
+    # Isolated in-memory DB for automated tests so they never pollute real saved data
+    url: jdbc:h2:mem:krishivision_test;DB_CLOSE_DELAY=-1;MODE=MySQL
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    open-in-view: false
+
+app:
+  storage:
+    local-dir: ./target/test-storage

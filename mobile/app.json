@@ -1,0 +1,40 @@
+{
+  "expo": {
+    "name": "KrishiVision AI",
+    "slug": "krishivision-ai",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "splash": {
+      "backgroundColor": "#1B5E20"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSCameraUsageDescription": "KrishiVision AI uses the camera to scan crop leaves and detect possible diseases.",
+        "NSPhotoLibraryUsageDescription": "KrishiVision AI accesses your gallery so you can upload crop photographs for analysis."
+      }
+    },
+    "android": {
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.READ_MEDIA_IMAGES"
+      ]
+    },
+    "plugins": [
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow KrishiVision AI to access your camera to scan crops."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow KrishiVision AI to select crop photos for disease analysis."
+        }
+      ]
+    ]
+  }
+}

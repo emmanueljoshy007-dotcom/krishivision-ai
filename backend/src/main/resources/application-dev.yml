@@ -1,0 +1,20 @@
+spring:
+  datasource:
+    # File-backed persistent H2 database: registered users, scans, follow-ups,
+    # feedback, and admin updates survive server restarts automatically!
+    url: jdbc:h2:file:./data/krishivision;MODE=MySQL;AUTO_SERVER=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
