@@ -1,15 +1,10 @@
-name: Keep Render Services Awake (Daytime IST)
+name: Manual Wake Render Services
 
-# Pings /api/health every 12 minutes during 9:00 AM – 9:00 PM IST (03:30–15:30 UTC).
-# Because /api/health checks the AI service too, this single ping keeps BOTH
-# krishivision-backend-8q5c and krishivision-ai-service awake during daytime hours
-# while staying safely within Render Free's ~750 instance hours/month budget
-# (12 hrs/day x 2 services x 30 days = ~720 hrs/month).
+# Switched to manual-only because UptimeRobot now monitors /api/health.
+# Click "Run workflow" in GitHub Actions anytime you want an extra one-click wake-up.
 
 on:
-  schedule:
-    - cron: '*/12 4-15 * * *'
-  workflow_dispatch: # Allows manual one-click wake-up anytime from GitHub Actions tab
+  workflow_dispatch:
 
 jobs:
   ping:
