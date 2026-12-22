@@ -51,4 +51,4 @@ services:
         destination: /index.html
     envVars:
       - key: VITE_API_BASE_URL
-        value: https://krishivision-backend.onrender.com
+        value: https://krishivision-backend-8q5c.onrender.com
