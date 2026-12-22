@@ -28,7 +28,11 @@ import { useAuth } from '../context/AuthContext';
 const CHART_COLORS = ['#1B5E20', '#43A047', '#66BB6A', '#F59E0B', '#0284C7'];
 
 export default function AdminPage() {
-  const { user } = useAuth();
+  const { user, login, logout } = useAuth();
+  const [adminEmail, setAdminEmail] = useState('');
+  const [adminPassword, setAdminPassword] = useState('');
+  const [authError, setAuthError] = useState('');
+  const [authLoading, setAuthLoading] = useState(false);
   const [stats, setStats] = useState(null);
   const [farmers, setFarmers] = useState([]);
   const [scans, setScans] = useState([]);
@@ -81,12 +85,75 @@ export default function AdminPage() {
     if (user?.role === 'ADMIN') loadAll().catch(() => {});
   }, [user]);
 
+  const handleAdminLogin = async (e) => {
+    e.preventDefault();
+    setAuthError('');
+    setAuthLoading(true);
+    try {
+      const signedIn = await login(adminEmail.trim(), adminPassword);
+      if (signedIn.role !== 'ADMIN') {
+        logout();
+        setAuthError('Access denied. This portal is restricted to authorized administrators only.');
+      }
+    } catch (err) {
+      setAuthError(err.response?.data?.error || 'Invalid administrator credentials.');
+    } finally {
+      setAuthLoading(false);
+    }
+  };
+
   if (user?.role !== 'ADMIN') {
     return (
-      <div className="rounded-3xl border border-rose-200 bg-rose-50 p-8 text-center text-sm text-rose-800">
-        <ShieldCheck className="mx-auto h-8 w-8" />
-        <p className="mt-2 font-bold">Admin access required.</p>
-        <p className="mt-1 text-xs">Sign in with an ADMIN account (demo: admin@krishivision.local / Admin@123).</p>
+      <div className="mx-auto max-w-md space-y-5 py-8">
+        <div className="text-center">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#144519] text-white shadow">
+            <ShieldCheck className="h-7 w-7" />
+          </div>
+          <h1 className="mt-3 text-2xl font-extrabold text-[#144519]">Administrator Portal</h1>
+          <p className="mt-1 text-xs text-slate-500">
+            Restricted access — authorized KrishiVision AI administrators only.
+          </p>
+        </div>
+
+        <form onSubmit={handleAdminLogin} className="space-y-4 rounded-3xl border border-emerald-100 bg-white p-6 shadow-sm">
+          {user && user.role !== 'ADMIN' && (
+            <p className="rounded-xl bg-amber-50 p-3 text-xs font-medium text-amber-800">
+              Currently signed in as a farmer ({user.email}). Enter administrator credentials below to switch.
+            </p>
+          )}
+          <div>
+            <label className="block text-xs font-semibold text-slate-600">Administrator Email</label>
+            <input
+              type="email"
+              required
+              value={adminEmail}
+              onChange={(e) => setAdminEmail(e.target.value)}
+              placeholder="Enter admin email"
+              className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm focus:border-[#1B5E20] focus:outline-none"
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-semibold text-slate-600">Password</label>
+            <input
+              type="password"
+              required
+              value={adminPassword}
+              onChange={(e) => setAdminPassword(e.target.value)}
+              placeholder="Enter password"
+              className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm focus:border-[#1B5E20] focus:outline-none"
+            />
+          </div>
+          {authError && (
+            <p className="rounded-xl bg-rose-50 p-2.5 text-xs font-medium text-rose-700">{authError}</p>
+          )}
+          <button
+            type="submit"
+            disabled={authLoading}
+            className="w-full rounded-xl bg-[#144519] py-3 text-sm font-bold text-white shadow-sm hover:bg-[#0C2E10] disabled:opacity-60"
+          >
+            {authLoading ? 'Verifying...' : 'Sign In as Administrator'}
+          </button>
+        </form>
       </div>
     );
   }

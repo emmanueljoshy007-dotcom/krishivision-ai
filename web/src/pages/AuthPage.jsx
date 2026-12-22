@@ -4,7 +4,7 @@ import { Sprout } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 export default function AuthPage() {
-  const { login, register } = useAuth();
+  const { login, register, logout } = useAuth();
   const navigate = useNavigate();
   const [mode, setMode] = useState('login');
   const [error, setError] = useState('');
@@ -27,7 +27,12 @@ export default function AuthPage() {
     try {
       if (mode === 'login') {
         const user = await login(form.email, form.password);
-        navigate(user.role === 'ADMIN' ? '/admin' : '/');
+        if (user.role === 'ADMIN') {
+          logout();
+          setError('Please sign in through the dedicated Administrator Portal.');
+          return;
+        }
+        navigate('/');
       } else {
         await register(form);
         navigate('/');
@@ -132,27 +137,17 @@ export default function AuthPage() {
         </form>
       </div>
 
-      {/* Dev Demo Accounts */}
+      {/* Public Farmer Demo Option (Admin access is strictly via /admin portal only) */}
       <div className="rounded-2xl border border-emerald-100 bg-white p-4 text-xs">
-        <p className="font-bold text-slate-700">Development Demo Accounts (H2 Seed Data)</p>
-        <div className="mt-2.5 grid grid-cols-2 gap-2">
-          <button
-            type="button"
-            onClick={() => fillDemo('farmer@krishivision.local', 'Farmer@123')}
-            className="rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-left hover:bg-emerald-100"
-          >
-            <p className="font-bold text-[#144519]">Demo Farmer</p>
-            <p className="text-[10px] text-slate-600">farmer@krishivision.local</p>
-          </button>
-          <button
-            type="button"
-            onClick={() => fillDemo('admin@krishivision.local', 'Admin@123')}
-            className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-left hover:bg-slate-100"
-          >
-            <p className="font-bold text-slate-800">Demo Admin</p>
-            <p className="text-[10px] text-slate-600">admin@krishivision.local</p>
-          </button>
-        </div>
+        <p className="font-bold text-slate-700">Try a Demo Farmer Account</p>
+        <button
+          type="button"
+          onClick={() => fillDemo('farmer@krishivision.local', 'Farmer@123')}
+          className="mt-2.5 w-full rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2.5 text-left transition hover:bg-emerald-100"
+        >
+          <p className="font-bold text-[#144519]">Demo Farmer — Arjun Nair</p>
+          <p className="text-[10px] text-slate-600">farmer@krishivision.local</p>
+        </button>
       </div>
     </div>
   );

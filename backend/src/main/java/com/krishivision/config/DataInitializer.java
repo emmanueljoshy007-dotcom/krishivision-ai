@@ -35,12 +35,15 @@ public class DataInitializer {
                 ));
             }
 
-            // 2. Development seed accounts (BCrypt-hashed passwords, idempotent)
-            if (userRepo.findByEmailIgnoreCase("admin@krishivision.local").isEmpty()) {
+            // 2. Seed accounts (BCrypt-hashed passwords, idempotent).
+            // Override APP_ADMIN_EMAIL / APP_ADMIN_PASSWORD in Render env vars for private production credentials.
+            String adminEmail = System.getenv().getOrDefault("APP_ADMIN_EMAIL", "admin@krishivision.local");
+            String adminPassword = System.getenv().getOrDefault("APP_ADMIN_PASSWORD", "Admin@123");
+            if (userRepo.findByEmailIgnoreCase(adminEmail).isEmpty()) {
                 User admin = userRepo.save(new User(
                         "KrishiVision Admin",
-                        "admin@krishivision.local",
-                        passwordEncoder.encode("Admin@123"),
+                        adminEmail,
+                        passwordEncoder.encode(adminPassword),
                         Role.ADMIN
                 ));
                 profileRepo.save(new FarmerProfile(
