@@ -27,7 +27,8 @@
       },
       "permissions": [
         "android.permission.CAMERA",
-        "android.permission.READ_MEDIA_IMAGES"
+        "android.permission.READ_MEDIA_IMAGES",
+        "android.permission.RECORD_AUDIO"
       ]
     },
     "plugins": [
@@ -43,6 +44,11 @@
           "photosPermission": "Allow KrishiVision AI to select crop photos for disease analysis."
         }
       ]
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "a2b1b20e-78b8-4849-935a-d058acff0565"
+      }
+    }
   }
 }
