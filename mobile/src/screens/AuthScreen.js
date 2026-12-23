@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import {
   ActivityIndicator,
   Alert,
+  Image,
   Pressable,
   SafeAreaView,
   ScrollView,
@@ -13,9 +14,9 @@ import {
 import { useAuth } from '../context/AuthContext';
 import { colors } from '../theme/colors';
 
-export default function AuthScreen({ navigation }) {
-  const { login, register } = useAuth();
-  const [mode, setMode] = useState('login');
+export default function AuthScreen() {
+  const { login, register, logout } = useAuth();
+  const [mode, setMode] = useState('register'); // First-time users land on Register first
   const [loading, setLoading] = useState(false);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -25,14 +26,30 @@ export default function AuthScreen({ navigation }) {
   const [farmInfo, setFarmInfo] = useState('');
 
   const handleSubmit = async () => {
-    if (!email.trim() || !password.trim()) {
-      Alert.alert('Missing fields', 'Please enter email and password.');
+    if (mode === 'register' && !name.trim()) {
+      Alert.alert('Missing name', 'Please enter your full name.');
       return;
     }
+    if (!email.trim() || !password.trim()) {
+      Alert.alert('Missing fields', 'Please enter your email and password.');
+      return;
+    }
+    if (password.trim().length < 6) {
+      Alert.alert('Weak password', 'Password must be at least 6 characters.');
+      return;
+    }
+
     setLoading(true);
     try {
       if (mode === 'login') {
-        await login(email.trim(), password);
+        const user = await login(email.trim(), password);
+        if (user.role === 'ADMIN') {
+          logout();
+          Alert.alert(
+            'Farmer App Only',
+            'Please use the private web Administrator Portal for admin access.'
+          );
+        }
       } else {
         await register({
           name: name.trim(),
@@ -44,13 +61,14 @@ export default function AuthScreen({ navigation }) {
           farmInfo: farmInfo.trim(),
         });
       }
-      navigation.goBack();
+      // Once AuthContext updates `user`, App.js automatically switches to HomeScreen!
     } catch (err) {
       const data = err.response?.data;
       const msg = data?.fields
         ? Object.values(data.fields).join('\n')
-        : data?.error || 'Check server URL and credentials.';
-      Alert.alert('Authentication failed', msg);
+        : data?.error ||
+          'Cloud server may be waking up (~30–60s on free tier). Please wait a moment and try again.';
+      Alert.alert('Could not sign in', msg);
     } finally {
       setLoading(false);
     }
@@ -59,18 +77,32 @@ export default function AuthScreen({ navigation }) {
   return (
     <SafeAreaView style={styles.safe}>
       <ScrollView contentContainerStyle={styles.container}>
+        {/* Branded Welcome Header */}
+        <View style={styles.brandBox}>
+          <Image source={require('../../assets/icon.png')} style={styles.logo} />
+          <Text style={styles.brandTitle}>KrishiVision AI</Text>
+          <Text style={styles.brandSub}>
+            Your AI Crop Doctor for Kerala — register or sign in to continue.
+          </Text>
+        </View>
+
+        {/* Register / Login Toggle */}
         <View style={styles.toggleRow}>
-          <Pressable
-            onPress={() => setMode('login')}
-            style={[styles.toggleBtn, mode === 'login' && styles.toggleActive]}
-          >
-            <Text style={[styles.toggleText, mode === 'login' && styles.toggleTextActive]}>Login</Text>
-          </Pressable>
           <Pressable
             onPress={() => setMode('register')}
             style={[styles.toggleBtn, mode === 'register' && styles.toggleActive]}
           >
-            <Text style={[styles.toggleText, mode === 'register' && styles.toggleTextActive]}>Register</Text>
+            <Text style={[styles.toggleText, mode === 'register' && styles.toggleTextActive]}>
+              Register
+            </Text>
+          </Pressable>
+          <Pressable
+            onPress={() => setMode('login')}
+            style={[styles.toggleBtn, mode === 'login' && styles.toggleActive]}
+          >
+            <Text style={[styles.toggleText, mode === 'login' && styles.toggleTextActive]}>
+              Sign In
+            </Text>
           </Pressable>
         </View>
 
@@ -82,7 +114,7 @@ export default function AuthScreen({ navigation }) {
             label="Email"
             value={email}
             onChangeText={setEmail}
-            placeholder="farmer@krishivision.local"
+            placeholder="you@example.com"
             autoCapitalize="none"
             keyboardType="email-address"
           />
@@ -95,9 +127,9 @@ export default function AuthScreen({ navigation }) {
           />
           {mode === 'register' && (
             <>
-              <Field label="Phone" value={phone} onChangeText={setPhone} placeholder="+91-9XXXXXXXXX" />
+              <Field label="Phone (optional)" value={phone} onChangeText={setPhone} placeholder="+91-9XXXXXXXXX" />
               <Field label="District / Location" value={location} onChangeText={setLocation} />
-              <Field label="Farm Details" value={farmInfo} onChangeText={setFarmInfo} placeholder="Crops & acres" />
+              <Field label="Farm Details (optional)" value={farmInfo} onChangeText={setFarmInfo} placeholder="Crops & acres" />
             </>
           )}
 
@@ -105,7 +137,9 @@ export default function AuthScreen({ navigation }) {
             {loading ? (
               <ActivityIndicator color="#FFFFFF" />
             ) : (
-              <Text style={styles.submitText}>{mode === 'login' ? 'Sign In' : 'Create Account'}</Text>
+              <Text style={styles.submitText}>
+                {mode === 'register' ? 'Create Farmer Account' : 'Sign In'}
+              </Text>
             )}
           </Pressable>
         </View>
@@ -118,8 +152,8 @@ export default function AuthScreen({ navigation }) {
             setPassword('Farmer@123');
           }}
         >
-          <Text style={styles.demoTitle}>Fill Demo Farmer Account</Text>
-          <Text style={styles.demoSub}>farmer@krishivision.local / Farmer@123</Text>
+          <Text style={styles.demoTitle}>Try Demo Farmer Account</Text>
+          <Text style={styles.demoSub}>Tap to fill demo credentials, then press Sign In</Text>
         </Pressable>
       </ScrollView>
     </SafeAreaView>
@@ -137,7 +171,11 @@ function Field({ label, ...props }) {
 
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: colors.background },
-  container: { padding: 16, gap: 14 },
+  container: { padding: 18, gap: 14, paddingBottom: 32 },
+  brandBox: { alignItems: 'center', paddingTop: 12, paddingBottom: 4 },
+  logo: { width: 72, height: 72, borderRadius: 18, marginBottom: 10 },
+  brandTitle: { fontSize: 26, fontWeight: '800', color: colors.primaryDark },
+  brandSub: { fontSize: 12, color: colors.textSecondary, textAlign: 'center', marginTop: 4, lineHeight: 18 },
   toggleRow: { flexDirection: 'row', backgroundColor: '#E8F5E9', borderRadius: 12, padding: 4 },
   toggleBtn: { flex: 1, paddingVertical: 10, borderRadius: 10, alignItems: 'center' },
   toggleActive: { backgroundColor: '#FFFFFF' },
@@ -163,6 +201,7 @@ const styles = StyleSheet.create({
     padding: 14,
     borderWidth: 1,
     borderColor: '#BBF7D0',
+    alignItems: 'center',
   },
   demoTitle: { fontSize: 13, fontWeight: '700', color: colors.primaryDark },
   demoSub: { fontSize: 11, color: colors.textSecondary, marginTop: 2 },
