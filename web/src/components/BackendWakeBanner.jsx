@@ -3,8 +3,8 @@ import { Loader2, WifiOff } from 'lucide-react';
 import { fetchSystemHealth } from '../api/client';
 
 /**
- * Friendly wake-up indicator for cloud cold starts (e.g., Render Free sleeping after 15 min idle).
- * Automatically retries /api/health until the backend comes online.
+ * Only displays a wake-up indicator when the backend is genuinely slow (>8s)
+ * or fails its first check (e.g., Render Free cold start). Never flashes on normal loads.
  */
 export default function BackendWakeBanner() {
   const [state, setState] = useState('checking'); // checking | waking | online | offline
@@ -14,16 +14,23 @@ export default function BackendWakeBanner() {
     let attempts = 0;
     let timer = null;
 
+    const delayShow = setTimeout(() => {
+      if (!cancelled) {
+        setState((prev) => (prev === 'checking' ? 'waking' : prev));
+      }
+    }, 8000);
+
     const ping = async () => {
       attempts += 1;
       try {
         const res = await fetchSystemHealth();
         if (!cancelled && res?.status === 'UP') {
+          clearTimeout(delayShow);
           setState('online');
           return;
         }
       } catch {
-        // Backend may be waking up from sleep
+        // Backend may genuinely be waking up or unreachable
       }
 
       if (cancelled) return;
@@ -34,12 +41,6 @@ export default function BackendWakeBanner() {
         setState('offline');
       }
     };
-
-    const delayShow = setTimeout(() => {
-      if (!cancelled) {
-        setState((prev) => (prev === 'checking' ? 'waking' : prev));
-      }
-    }, 2500);
 
     ping();
 
