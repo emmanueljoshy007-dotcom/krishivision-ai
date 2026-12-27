@@ -3,6 +3,10 @@
 **An Advanced AI-Powered Crop Disease Detection, Diagnosis and Treatment Recommendation System**  
 *Final-Year B.Tech Information Technology Project — Initial Target Region: Kerala, India*
 
+- **Live Website:** [https://krishivision-web.onrender.com](https://krishivision-web.onrender.com)
+- **Live Backend Health:** [https://krishivision-backend-8q5c.onrender.com/api/health](https://krishivision-backend-8q5c.onrender.com/api/health)
+- **Live AI Service Health:** [https://krishivision-ai-service.onrender.com/ai/health](https://krishivision-ai-service.onrender.com/ai/health)
+
 ---
 
 ## Supported Initial Crops
