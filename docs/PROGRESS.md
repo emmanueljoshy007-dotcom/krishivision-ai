@@ -1,70 +1,40 @@
 # KrishiVision AI — Development Progress Checklist
 
-> Last updated: Phase 1 (Project Planning & Scaffolding)
+> Last updated: Deployed live on Render, verified on Google Search Console, Android `.apk` built with Expo EAS
 
 ## Phase Roadmap
 
 - [x] **Phase 1: Project Planning and Scaffolding** *(complete)*
-  - [x] Inspect workspace and installed toolchains
-  - [x] Create monorepo structure, `.gitignore`, root `README.md`
-  - [x] Scaffold Spring Boot backend (`backend/`) — verified with `mvn test` (`BUILD SUCCESS`)
-  - [x] Scaffold React + Vite + Tailwind CSS web frontend (`web/`) — verified with `npm run build`
-  - [x] Scaffold React Native + Expo mobile app (`mobile/`) — verified with `npm install` + `expo config`
-  - [x] Scaffold Python FastAPI AI service (`ai-service/`) — verified live on port `8000` (`/ai/health` 200, `/ai/predict` 401 without API key)
-  - [x] Verify all four services build/start independently
+- [x] **Phase 2: Backend and Database** *(complete — 13 JPA entities, persistent H2 / MySQL-ready, 10 Kerala crops, 23 diseases, 10 lifecycle templates, HS256 JWT + BCrypt + RBAC, 6/6 tests passing)*
+- [~] **Phase 3: AI Dataset and Model** *(pipeline & unit tests ready; awaiting real datasets & training)*
+  - [x] Leakage-safe dataset prep (`ml/prepare_dataset.py` — SHA-256 deduplication & farm/plant grouping)
+  - [x] Two-stage EfficientNet-B0 transfer learning & fine-tuning script (`ml/train.py`)
+  - [x] Held-out test evaluation script (`ml/evaluate.py` — precision, recall, F1, confusion matrix)
+  - [x] FastAPI serving safety checks (MIME, size, resolution, brightness, Laplacian blur, ambiguity margin)
+  - [x] Dataset guide (`ml/DATASET_GUIDE.md`) + automated unit tests (`tests/test_pipeline.py` — 3/3 passing)
+  - [ ] Collect verified Kerala crop disease image datasets under `ai-service/data/raw/` and run actual training + evaluation
+- [x] **Phase 4: Web Application** *(complete & live at `https://krishivision-web.onrender.com`)*
+  - [x] Dashboard with custom visuals & annotated Sigatoka example figure
+  - [x] Crop Scanner, Interactive Symptom Checker, Disease Guide (10 crops / 23 diseases), Farm Calendar
+  - [x] Soil & Climate Crop Suitability Advisor (`/crop-advisor`)
+  - [x] Multi-year Crop Lifecycle & Task Planner (`/lifecycle`, including 3-year Pineapple cycle)
+  - [x] Bilingual EN/ML Retrieval Assistant (with browser voice input), Scan History & Follow-ups
+  - [x] Farmer-only `/login` + dedicated restricted `/admin` portal (Recharts + live CRUD + expert review queue)
+- [x] **Phase 5: Mobile Application** *(complete — Expo SDK 52, Android `.apk` built)*
+  - [x] Branded first-launch Register / Sign In portal (farmer-only, pre-warm backend, 90s timeout)
+  - [x] Home, Profile, Camera/Gallery Scanner (native `fetch()` upload), Symptom Checker, Disease Guide, Bilingual Assistant, Crop Advisor, Lifecycle Planner, History
+  - [x] Custom app icon (`mobile/assets/icon.png`), `eas.json` APK config, bumped to `v0.2.0` (`versionCode: 2`)
+  - [x] All 16/16 JS files syntax-checked via Babel
+- [x] **Phase 6: AI Assistant & Advanced Features** *(complete)*
+- [x] **Phase 7: Testing and Verification** *(complete — Backend 6/6, AI pipeline 3/3, Web build, Mobile Babel 16/16, live Render checks)*
+- [x] **Phase 8: Deployment, SEO & Documentation** *(complete)*
+  - [x] Live Render deployment (`web`, `backend-8q5c`, `ai-service`) via `render.yaml` & Dockerfiles
+  - [x] UptimeRobot monitoring configured + manual GitHub Actions wake workflow
+  - [x] Google Search Console verified + `/sitemap.xml` `Success` (`8` discovered pages) + `/robots.txt` blocking `/admin`
+  - [x] Complete docs: `ARCHITECTURE.md`, `API_REFERENCE.md`, `TESTING_REPORT.md`, `DEPLOYMENT_GUIDE.md`, `VIVA_AND_DEMO_GUIDE.md`
 
-- [x] **Phase 2: Backend and Database** *(complete)*
-  - [x] 11 JPA entities (User, FarmerProfile, Crop, Disease, Scan, Diagnosis, Treatment, ScanFeedback, FollowUp, AgriculturalKnowledge, ModelVersion)
-  - [x] Repositories, DTOs, Services, Controllers, Exception Handling
-  - [x] H2 dev configuration + MySQL-ready profile
-  - [x] Seed data for Banana, Coconut, Black Pepper & verified treatments + Kerala calendar
-  - [x] JWT Authentication (HS256) + BCrypt + Role-Based Access Control (FARMER, ADMIN)
-  - [x] API verification tests (5/5 passing)
-
-- [~] **Phase 3: AI Dataset and Model** *(pipeline ready; awaiting real datasets & training)*
-  - [x] Inspect workspace data folders (`data/raw/` empty) & verify PyPI ML wheels (`tensorflow 2.22.0`, `scikit-learn 1.10.0`, `opencv-python-headless 5.1.0.95` available for Python 3.14)
-  - [x] Leakage-safe dataset preparation script (`ml/prepare_dataset.py`) with SHA-256 deduplication & farm/plant grouping
-  - [x] EfficientNet-B0 two-stage transfer learning & fine-tuning script (`ml/train.py`)
-  - [x] Held-out test evaluation script (`ml/evaluate.py`: accuracy, precision, recall, F1, confusion matrix, threshold coverage)
-  - [x] Safe prediction CLI (`ml/predict_cli.py`), blur/brightness quality checks & ambiguity margin in FastAPI service
-  - [x] Dataset sourcing & training guide (`ml/DATASET_GUIDE.md`) + automated unit tests (`tests/test_pipeline.py`)
-  - [ ] Add verified Banana, Coconut & Black Pepper datasets under `ai-service/data/raw/` and run actual training + evaluation
-
-- [x] **Phase 4: Web Application** *(complete)*
-  - [x] Farmer Dashboard ("SCAN YOUR CROP"), Auth & Profile
-  - [x] AI Crop Scanner (upload, camera capture, validation, honest AI status)
-  - [x] Interactive Symptom Checker & Disease Guide (9 Kerala diseases, EN/ML)
-  - [x] Kerala Farming Calendar, Bilingual AI Assistant (with voice input) & Scan History / Follow-ups
-  - [x] Admin Console with Recharts analytics & live Disease/Treatment CRUD
-
-- [x] **Phase 5: Mobile Application** *(complete — Expo SDK 52)*
-  - [x] Auth (Login/Register + demo fill), Farmer Home, Profile + configurable LAN Server URL
-  - [x] Camera & Gallery Scanner (`expo-image-picker`) connected to `POST /api/scans`
-  - [x] Symptom Checker, Searchable Disease Guide, Bilingual AI Assistant & Pull-to-refresh Scan History
-  - [x] Syntax-checked with Babel & verified `expo config`
-
-- [x] **Phase 6: AI Assistant and Advanced Features** *(complete)*
-  - [x] Bilingual English / Malayalam UI & retrieval-based assistant (with browser voice input)
-  - [x] Farmer diagnosis feedback UI (`POST /api/diagnoses/{id}/feedback`)
-  - [x] Admin expert review & feedback queue (`GET /api/admin/feedback`)
-  - [x] Custom visual assets (Kerala farm hero, crop cards, annotated Sigatoka example figure)
-
-- [x] **Phase 7: Testing and Verification** *(complete)*
-  - [x] Backend unit/integration tests (`mvn test -B` — 5/5 passing)
-  - [x] AI pipeline tests (`test_pipeline.py` — 3/3 passing)
-  - [x] Live 11-point End-to-End verification across `5173 → 8080 → 8000` (11/11 passing)
-  - [x] Web production build (`npm run build`) & Mobile Babel/Expo config checks
-
-- [x] **Phase 8: Final Deployment and Documentation** *(complete)*
-  - [x] [ARCHITECTURE.md](ARCHITECTURE.md) (System Architecture, ER Diagram, Scan Sequence Diagram in Mermaid)
-  - [x] [API_REFERENCE.md](API_REFERENCE.md) (complete REST & AI endpoint reference)
-  - [x] [TESTING_REPORT.md](TESTING_REPORT.md) (honest verified test report + remaining gaps)
-  - [x] [DATASET_GUIDE.md](../ai-service/ml/DATASET_GUIDE.md) (dataset sourcing & training instructions)
-  - [x] [VIVA_AND_DEMO_GUIDE.md](VIVA_AND_DEMO_GUIDE.md) & [start-all.ps1](../start-all.ps1) (one-click demo launcher & viva Q&A)
-
-## Environment Notes Discovered in Phase 1
-- **OS:** Windows 10/11 (PowerShell 5.1)
-- **Java:** JDK 26.0.1 (`C:\Program Files\Java\jdk-26.0.1`) — only JDK installed locally.
-- **Maven:** Apache Maven 3.9.9
-- **Node.js / npm:** v24.14.1 / 11.11.0
-- **Python:** 3.14.3 (`C:\Program Files\Python314\python.exe`) — note that TensorFlow wheels should be checked carefully against Python 3.14; Python 3.11/3.12 may be needed specifically for training if TF 3.14 wheels are unavailable.
+## Honest Remaining Optional Improvements
+- **Real AI Model Training:** Drop verified Banana / Coconut / Black Pepper / Pineapple datasets into `ai-service/data/raw/` and run `prepare_dataset.py` → `train.py` → `evaluate.py`.
+- **Permanent Cloud MySQL DB:** Switch `SPRING_PROFILES_ACTIVE=mysql` on Render so user accounts & uploads persist across container redeploys.
+- **Production Secrets:** Set private `APP_ADMIN_EMAIL` / `APP_ADMIN_PASSWORD` in Render Environment Variables if not already set.
+- **Mobile `v0.2.0` Rebuild / EAS Update:** Run one more `eas build --platform android --profile preview` to pick up the 7 latest mobile fixes (native `fetch()` uploads, logout nav fix, 90s timeout, pre-warm).

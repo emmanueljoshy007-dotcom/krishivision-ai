@@ -60,7 +60,22 @@ AI Service URL (Internal): `http://127.0.0.1:8000` (protected by `X-API-Key`)
 | `PUT` | `/api/admin/diseases/{id}` | `ADMIN` | Update an existing disease entry |
 | `POST` | `/api/admin/treatments` | `ADMIN` | Add a verified treatment/management entry |
 
-## 7. Internal AI Service
+## 7. Soil & Climate Crop Suitability Advisor
+| Method | Endpoint | Auth | Description |
+| --- | --- | --- | --- |
+| `POST` | `/api/advisor/crop-suitability` | Public | Rule-based scoring of 10 Kerala crops from `{ ph, temperatureC, rainfallMm, humidityPct, soilType, nitrogenLevel, phosphorusLevel, potassiumLevel }` |
+
+## 8. Crop Lifecycle & Task Planner
+| Method | Endpoint | Auth | Description |
+| --- | --- | --- | --- |
+| `GET` | `/api/lifecycle/templates` | Public | List all 10 Kerala crop lifecycle templates (incl. 36-mo Pineapple plant + ratoon cycle) |
+| `POST` | `/api/lifecycle/preview` | Public | Preview dated stages `{ templateKey, plantingDate }` |
+| `POST` | `/api/lifecycle/plans` | JWT | Save a crop lifecycle plan & generated dated tasks permanently |
+| `GET` | `/api/lifecycle/plans` | JWT | List authenticated farmer's saved crop plans & progress |
+| `PATCH` | `/api/lifecycle/tasks/{taskId}/toggle` | JWT | Toggle task completion status |
+| `DELETE` | `/api/lifecycle/plans/{planId}` | JWT | Delete own crop plan & tasks |
+
+## 9. Internal AI Service
 | Method | Endpoint | Auth | Description |
 | --- | --- | --- | --- |
 | `POST` | `/ai/predict` | `X-API-Key` | Validates image, checks brightness/blur, runs EfficientNet-B0 or returns `503 MODEL_NOT_TRAINED` |
