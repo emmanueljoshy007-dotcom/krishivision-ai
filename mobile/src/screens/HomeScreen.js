@@ -79,7 +79,7 @@ export default function HomeScreen({ navigation }) {
           />
           <ActionCard
             title={isMl ? 'രോഗ വിവരശേഖരം' : 'Disease Guide'}
-            sub={isMl ? '9 കേരള വിള രോഗങ്ങൾ' : 'Symptoms & treatments'}
+            sub={isMl ? '23 കേരള വിള രോഗങ്ങൾ' : '10 crops • 23 diseases'}
             onPress={() => navigation.navigate('DiseaseGuide')}
           />
           <ActionCard
@@ -104,19 +104,15 @@ export default function HomeScreen({ navigation }) {
           />
         </View>
 
-        {/* Account / Profile Button */}
+        {/* Profile Button */}
         <Pressable
           style={styles.accountCard}
-          onPress={() => navigation.navigate(user ? 'Profile' : 'Auth')}
+          onPress={() => navigation.navigate('Profile')}
         >
           <View>
-            <Text style={styles.accountTitle}>
-              {user ? user.name : isMl ? 'ലോഗിൻ / രജിസ്റ്റർ ചെയ്യുക' : 'Sign In / Create Farmer Account'}
-            </Text>
+            <Text style={styles.accountTitle}>{user?.name || 'Farmer Profile'}</Text>
             <Text style={styles.accountSub}>
-              {user
-                ? `${user.location || 'Kerala'} • ${user.role}`
-                : 'Save crop scans, history & customize API Server URL'}
+              {`${user?.location || 'Kerala'} • ${user?.role || 'FARMER'}`}
             </Text>
           </View>
           <Text style={styles.arrow}>→</Text>

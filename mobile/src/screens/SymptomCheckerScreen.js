@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import {
   ActivityIndicator,
+  Alert,
   Pressable,
   SafeAreaView,
   ScrollView,
@@ -49,6 +50,8 @@ export default function SymptomCheckerScreen({ route }) {
     try {
       const data = await evaluateSymptoms(cropId, selected);
       setMatches(data);
+    } catch {
+      Alert.alert('Connection issue', 'Could not reach the server. Please try again.');
     } finally {
       setLoading(false);
     }

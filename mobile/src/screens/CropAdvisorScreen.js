@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import {
   ActivityIndicator,
+  Alert,
   Pressable,
   SafeAreaView,
   ScrollView,
@@ -34,6 +35,8 @@ export default function CropAdvisorScreen({ navigation }) {
         soilType,
       });
       setResults(res.recommendations || []);
+    } catch {
+      Alert.alert('Connection issue', 'Could not reach the server. Please wait a moment and try again.');
     } finally {
       setLoading(false);
     }

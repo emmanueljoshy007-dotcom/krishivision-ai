@@ -7,7 +7,7 @@ let currentToken = null;
 
 export const apiClient = axios.create({
   baseURL: DEFAULT_API_BASE_URL,
-  timeout: 30000,
+  timeout: 90000, // Allow cold-start wake-up on Render Free without premature timeout
 });
 
 apiClient.interceptors.request.use((config) => {
@@ -61,12 +61,31 @@ export const fetchSymptomOptions = (cropId) =>
 export const evaluateSymptoms = (cropId, symptoms) =>
   apiClient.post('/api/symptom-checker/evaluate', { cropId, symptoms }).then((r) => r.data);
 
-export const uploadScan = (formData) =>
-  apiClient
-    .post('/api/scans', formData, {
-      headers: { 'Content-Type': 'multipart/form-data' },
-    })
-    .then((r) => r.data);
+// Use native fetch for multipart uploads on Android so React Native sets the exact boundary header
+export const uploadScan = async (formData) => {
+  const headers = {};
+  if (currentToken) {
+    headers.Authorization = `Bearer ${currentToken}`;
+  }
+  const response = await fetch(`${getApiBaseUrl()}/api/scans`, {
+    method: 'POST',
+    headers,
+    body: formData,
+  });
+  const text = await response.text();
+  let data = null;
+  try {
+    data = text ? JSON.parse(text) : null;
+  } catch {
+    data = { error: text || 'Unexpected server response' };
+  }
+  if (!response.ok) {
+    const err = new Error(data?.error || `Upload failed (HTTP ${response.status})`);
+    err.response = { status: response.status, data };
+    throw err;
+  }
+  return data;
+};
 
 export const fetchScanHistory = () => apiClient.get('/api/scans/history').then((r) => r.data);
 

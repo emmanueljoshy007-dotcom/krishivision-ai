@@ -75,8 +75,7 @@ export default function ProfileScreen({ navigation }) {
             <Pressable
               style={styles.logoutBtn}
               onPress={() => {
-                logout();
-                navigation.navigate('Home');
+                logout(); // RootNavigator automatically switches back to AuthScreen
               }}
             >
               <Text style={styles.logoutText}>Sign Out</Text>
@@ -85,15 +84,14 @@ export default function ProfileScreen({ navigation }) {
         ) : (
           <View style={styles.card}>
             <Text style={styles.heading}>Not Signed In</Text>
-            <Pressable style={styles.primaryBtn} onPress={() => navigation.navigate('Auth')}>
-              <Text style={styles.primaryText}>Sign In / Register</Text>
-            </Pressable>
           </View>
         )}
 
         <View style={styles.card}>
           <Text style={styles.heading}>Backend Server URL</Text>
-          <Text style={styles.sub}>Use http://10.0.2.2:8080 for Android emulator, or your PC's Wi-Fi IP for a real phone.</Text>
+          <Text style={styles.sub}>
+            Default live server: https://krishivision-backend-8q5c.onrender.com (only change for local PC testing).
+          </Text>
           <TextInput style={styles.input} value={serverUrl} onChangeText={setServerUrl} autoCapitalize="none" />
           <Pressable style={styles.secondaryBtn} onPress={handleServerSave}>
             <Text style={styles.secondaryText}>Apply Server URL</Text>

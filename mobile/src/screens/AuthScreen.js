@@ -3,9 +3,11 @@ import {
   ActivityIndicator,
   Alert,
   Image,
+  Platform,
   Pressable,
   SafeAreaView,
   ScrollView,
+  StatusBar,
   StyleSheet,
   Text,
   TextInput,
@@ -170,7 +172,11 @@ function Field({ label, ...props }) {
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: colors.background },
+  safe: {
+    flex: 1,
+    backgroundColor: colors.background,
+    paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight || 24 : 0,
+  },
   container: { padding: 18, gap: 14, paddingBottom: 32 },
   brandBox: { alignItems: 'center', paddingTop: 12, paddingBottom: 4 },
   logo: { width: 72, height: 72, borderRadius: 18, marginBottom: 10 },
