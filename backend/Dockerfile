@@ -13,6 +13,7 @@ COPY --from=build /app/target/*.jar app.jar
 
 ENV PORT=8080
 ENV SPRING_PROFILES_ACTIVE=dev
+ENV SPRING_DATASOURCE_URL="jdbc:h2:file:./data/krishivision;MODE=MySQL"
 ENV STORAGE_LOCAL_DIR=/app/storage
 ENV JAVA_TOOL_OPTIONS="-Xmx320m -XX:+UseSerialGC"
 EXPOSE 8080

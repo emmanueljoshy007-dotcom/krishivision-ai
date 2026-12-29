@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   ActivityIndicator,
   Alert,
@@ -13,6 +13,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
+import { fetchCrops } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import { colors } from '../theme/colors';
 
@@ -20,6 +21,11 @@ export default function AuthScreen() {
   const { login, register, logout } = useAuth();
   const [mode, setMode] = useState('register'); // First-time users land on Register first
   const [loading, setLoading] = useState(false);
+
+  // Silently wake up the Render backend while the user is typing their details
+  useEffect(() => {
+    fetchCrops().catch(() => {});
+  }, []);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
